@@ -1,0 +1,116 @@
+import axios from "axios";
+
+const apiUrl = `https://${
+  import.meta.env.VITE_SUPABASE_ID
+}.supabase.co/rest/v1/tasks`;
+const apiKey = import.meta.env.VITE_SUPABASE_KEY;
+const apiHeaders = {
+  apiKey: apiKey,
+  Authorization: `Bearer ${apiKey}`,
+};
+
+export default {
+  namespaced: true,
+  state: () => ({
+    list: [],
+    loading: false,
+    error: null,
+  }),
+  mutations: {
+    setTasks(state, tasks) {
+      state.list = tasks;
+    },
+    addTask(state, task) {
+      state.list.push(task);
+    },
+    updateTask(state, updatedTask) {
+      const index = state.list.findIndex((task) => task.id === updatedTask.id);
+      if (index !== -1) {
+        state.list[index] = updatedTask;
+      }
+    },
+    deleteTask(state, taskId) {
+      state.list = state.list.filter((task) => task.id !== taskId);
+    },
+    setLoading(state, value) {
+      state.loading = value;
+    },
+    setError(state, value) {
+      state.error = value;
+    },
+  },
+  actions: {
+    async fetchTasks({ commit }) {
+      commit("setLoading", true);
+      commit("setError", null);
+      try {
+        const { data } = await axios.get(apiUrl, { headers: apiHeaders });
+        commit("setTasks", data);
+      } catch (error) {
+        commit("setError", error.message);
+      } finally {
+        commit("setLoading", false);
+      }
+    },
+    async createTask({ commit }, task) {
+      commit("setLoading", true);
+      commit("setError", null);
+      try {
+        const { data } = await axios.post(apiUrl, task, {
+          headers: {
+            ...apiHeaders,
+            "Content-Type": "application/json",
+            Prefer: "return=representation",
+          },
+        });
+        commit("addTask", data);
+      } catch (error) {
+        commit("setError", error.message);
+      } finally {
+        commit("setLoading", false);
+      }
+    },
+    async updateTask({ commit }, task) {
+      commit("setLoading", true);
+      commit("setError", null);
+      try {
+        const { data } = await axios.patch(
+          `${apiUrl}?id=eq.${task.id}`,
+          task,
+          {
+            headers: {
+              ...apiHeaders,
+              "Content-Type": "application/json",
+              Prefer: "return=representation",
+            },
+          }
+        );
+        commit("updateTask", data);
+      } catch (error) {
+        commit("setError", error.message);
+      } finally {
+        commit("setLoading", false);
+      }
+    },
+    async deleteTask({ commit }, taskId) {
+      commit("setLoading", true);
+      commit("setError", null);
+      try {
+        await axios.delete(`${apiUrl}?id=eq.${taskId}`, {
+          headers: apiHeaders,
+        });
+        commit("deleteTask", taskId);
+      } catch (error) {
+        commit("setError", error.message);
+      } finally {
+        commit("setLoading", false);
+      }
+    },
+    async toggleCompletion({ dispatch }, task) {
+     await dispatch("updateTask", {
+        ...task,
+        completed: !task.completed,
+      });
+    }
+  },
+};

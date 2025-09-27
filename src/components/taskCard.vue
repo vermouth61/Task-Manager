@@ -72,7 +72,7 @@ defineProps({
         :src="image_url"
         loading="lazy"
         class="object-cover group-hover:scale-105 duration-500 rounded-md w-full"
-        alt=""
+        alt="Task Image"
       />
     </div>
     <h1 class="text-xl mt-2 text-gray-800 font-bold">{{ title }}</h1>

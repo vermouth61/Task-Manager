@@ -13,12 +13,16 @@ export default {
   namespaced: true,
   state: () => ({
     list: [],
+    filteredListByCategory: [],
     loading: false,
     error: null,
   }),
   mutations: {
     setTasks(state, tasks) {
       state.list = tasks;
+    },
+    setFilteredListByCategory(state, tasks) {
+      state.filteredListByCategory = tasks;
     },
     addTask(state, task) {
       state.list.push(task);
@@ -52,6 +56,20 @@ export default {
         commit("setLoading", false);
       }
     },
+    async fetchFilteredTasks({ commit,state }, { categoryId, skip }) {
+  
+        commit("setLoading", true);
+        commit("setError", null);
+        try {
+          const { data } = await axios.get(`${apiUrl}?category_id=eq.${categoryId}&limit=20&offset=${skip}&order=created_at.desc`, { headers: apiHeaders });
+          commit("setFilteredListByCategory", data);
+        } catch (error) {
+          commit("setError", error.message);
+        } finally {
+          commit("setLoading", false);
+        }
+      }
+    ,
     async createTask({ commit }, task) {
       commit("setLoading", true);
       commit("setError", null);

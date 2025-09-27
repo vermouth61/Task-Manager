@@ -2,7 +2,7 @@ import axios from "axios";
 
 const apiUrl = `https://${
   import.meta.env.VITE_SUPABASE_ID
-}.supabase.co/rest/v1/categories`;
+}.supabase.co/rest/v1/categories?order=name.asc`;
 const apiKey = import.meta.env.VITE_SUPABASE_KEY;
 const apiHeaders = {
   apiKey: apiKey,

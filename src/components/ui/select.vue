@@ -33,22 +33,22 @@ watch(selected, (val) => {
   <div class="relative">
     <select
       v-model="selected"
-      :class="[extraClass, 'appearance-none w-full border-[1px] text-[#666D80] rounded-lg p-[10px] pl-10 text-sm bg-white focus:outline-none focus:ring-1 focus:ring-[#246BFD]']"
+      :class="[extraClass, 'appearance-none w-[200px] border-[1px] text-[#666D80] rounded-lg p-[10px] pl-2 text-sm bg-white focus:outline-none focus:ring-1 focus:ring-[#246BFD]']"
       @focus="isOpen = true"
       @blur="isOpen = false"
     >
-      <option value="" disabled selected>{{ defaultSelected }}</option>
+      <option value="All Categories" selected>{{ defaultSelected }}</option>
       <option
-        v-for="(option, i) in options"
-        :key="i"
-        :value="option"
+        v-for="option in options"
+        :key="option.id"
+        :value="`${option.id}`"
       >
-        {{ option }}
+        {{ option.name }}
       </option>
     </select>
 
     <div
-      class="pointer-events-none absolute inset-y-0 left-3 flex items-center transition-transform duration-200"
+      class="pointer-events-none absolute translate-x-44 translate-y-[15%] inset-y-0  flex items-center transition-transform duration-200"
       :class="{ 'rotate-180': isOpen }"
     >
       <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" stroke-width="2"

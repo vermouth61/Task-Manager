@@ -8,7 +8,7 @@ import Button from "../components/ui/button.vue";
 import Select from "../components/ui/select.vue";
 
 const skip = ref(0);
-const selectedCategory = ref("All Categories");
+const selectedCategory = ref("All");
 
 onMounted(() => {
   store.dispatch("tasks/fetchTasks", skip.value);
@@ -17,7 +17,7 @@ onMounted(() => {
 
 watch(selectedCategory, (newValue) => {
   skip.value = 0;
-  if (newValue === "All Categories") {
+  if (newValue === "All") {
     store.dispatch("tasks/fetchTasks", skip.value);
   } else {
     store.dispatch("tasks/fetchFilteredTasks", {
@@ -28,7 +28,7 @@ watch(selectedCategory, (newValue) => {
 });
 
 watch(skip, (newValue) => {
-  if (selectedCategory.value === "All Categories") {
+  if (selectedCategory.value === "All") {
     store.dispatch("tasks/fetchTasks", newValue);
   } else {
     console.log(newValue);
@@ -40,7 +40,7 @@ watch(skip, (newValue) => {
 });
 
 const tasks = computed(() =>
-  selectedCategory.value === "All Categories"
+  selectedCategory.value === "All"
     ? store.state.tasks.list
     : store.state.tasks.filteredListByCategory
 );

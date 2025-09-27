@@ -6,37 +6,37 @@ defineProps({
   image_url: {
     type: String,
     default: "",
-    required: true,
+    
   },
   title: {
     type: String,
     default: "",
-    required: true,
+    
   },
   category: {
     type: String,
     default: "",
-    required: true,
+   
   },
   color: {
     type: String,
     default: "",
-    required: true,
+   
   },
   priority: {
     type: String,
     default: "",
-    required: true,
+    
   },
   status: {
     type: String,
     default: "",
-    required: true,
+   
   },
   description: {
     type: String,
     default: "",
-    required: false,
+
   },
 });
 </script>
@@ -78,8 +78,8 @@ defineProps({
     <h1 class="text-xl mt-2 text-gray-800 font-bold">{{ title }}</h1>
     <div class="flex gap-2 mt-2">
       <Badge :title="category" :color="color" />
-      <Badge :title="priority" />
       <Badge :title="status" />
+      <Badge :title="priority" />
     </div>
     <p class="text-gray-500 mt-4">
       {{ description }}

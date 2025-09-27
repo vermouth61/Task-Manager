@@ -24,9 +24,6 @@ export default {
     setFilteredListByCategory(state, tasks) {
       state.filteredListByCategory = tasks;
     },
-    addTask(state, task) {
-      state.list.push(task);
-    },
     updateTask(state, updatedTask) {
       const index = state.list.findIndex((task) => task.id === updatedTask.id);
       if (index !== -1) {
@@ -81,7 +78,6 @@ export default {
             Prefer: "return=representation",
           },
         });
-        commit("addTask", data);
       } catch (error) {
         commit("setError", error.message);
       } finally {

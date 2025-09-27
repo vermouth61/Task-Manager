@@ -3,12 +3,12 @@ defineProps({
   title: {
     type: String,
     default: "",
-    required: true,
+    
   },
   color:{
     type: String,
     default: "",
-    required: false,
+  
   }
 });
 </script>

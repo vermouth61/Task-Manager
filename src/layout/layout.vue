@@ -1,8 +1,11 @@
 <script setup>
+import Sidebar from '../components/sidebar.vue';
+
 
 </script>
 
 <template>
-    
-  <router-view />
+    <Sidebar >
+        <router-view />
+    </Sidebar>
 </template>

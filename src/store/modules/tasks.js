@@ -40,11 +40,11 @@ export default {
     },
   },
   actions: {
-    async fetchTasks({ commit }) {
+    async fetchTasks({ commit },skip) {
       commit("setLoading", true);
       commit("setError", null);
       try {
-        const { data } = await axios.get(apiUrl, { headers: apiHeaders });
+        const { data } = await axios.get(`${apiUrl}?limit=20&offset=${skip}&order=created_at.desc`, { headers: apiHeaders });
         commit("setTasks", data);
       } catch (error) {
         commit("setError", error.message);

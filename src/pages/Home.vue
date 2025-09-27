@@ -1,12 +1,14 @@
 <script setup>
-import { computed, onMounted } from "vue";
+import { computed, onMounted, ref } from "vue";
 import store from "../store";
 import TaskCard from "../components/taskCard.vue";
 import CardSkeleton from "../components/cardSkeleton.vue";
 import Error from "../components/error.vue";
+import Button from "../components/ui/button.vue";
 
+const skip = ref(0);
 onMounted(() => {
-  store.dispatch("tasks/fetchTasks");
+  store.dispatch("tasks/fetchTasks", skip.value);
   store.dispatch("categories/fetchCategories");
 });
 const tasks = computed(() => store.state.tasks.list);
@@ -18,6 +20,16 @@ const loading = computed(
 const error = computed(
   () => store.state.tasks.error || store.state.categories.error
 );
+const handleNext = () => {
+  skip.value += 20;
+  store.dispatch("tasks/fetchTasks", skip.value);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+const handlePrevious = () => {
+  skip.value -= 20;
+  store.dispatch("tasks/fetchTasks", skip.value);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
 </script>
 
 <template>
@@ -46,6 +58,23 @@ const error = computed(
           :status="task.completed ? 'completed' : 'pending'"
           :description="task.description"
         />
+      </div>
+      <div class="flex justify-center gap-4 mt-8">
+          <Button
+          @clickButton="handlePrevious"
+          :disabled="skip === 0"
+            :extraClass="skip === 0 ? 'bg-blue-100! cursor-not-allowed!' : ''"
+          >
+          Previous
+        </Button>
+        <Button
+          @clickButton="handleNext"
+          :disabled="skip === 120"
+            :extraClass="skip === 120 ? 'bg-blue-100! cursor-not-allowed!' : ''"
+        >
+         Next
+        </Button>
+
       </div>
     </div>
   </div>

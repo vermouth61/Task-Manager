@@ -28,16 +28,16 @@ onBeforeUnmount(() => {
     <aside class="hidden md:flex w-64 flex-col bg-white fixed left-0 top-0 h-full text-gray-900 py-8 px-5">
       <h2 class="text-xl font-bold mb-6">Task Manager</h2>
       <nav class="flex flex-col gap-4">
-        <router-link to="/" exact-active-class="font-bold bg-[#eff1ff] text-[#607afb]" class="hover:bg-[#eff1ff] hover:text-[#607afb] duration-300 p-2 rounded-md"
+        <router-link to="/" exact-active-class="font-bold bg-[#eff1ff] text-blue-500" class="hover:bg-[#eff1ff] hover:text-blue-500 duration-300 p-2 rounded-md"
           >All</router-link
         >
-        <router-link to="/today" exact-active-class="font-bold bg-[#eff1ff] text-[#607afb]" class="hover:bg-[#eff1ff] hover:text-[#607afb] duration-300 p-2 rounded-md"
+        <router-link to="/today" exact-active-class="font-bold bg-[#eff1ff] text-blue-500" class="hover:bg-[#eff1ff] hover:text-blue-500 duration-300 p-2 rounded-md"
           >Today</router-link
         >
-        <router-link to="/upcoming" exact-active-class="font-bold bg-[#eff1ff] text-[#607afb]" class="hover:bg-[#eff1ff] hover:text-[#607afb] duration-300 p-2 rounded-md"
+        <router-link to="/upcoming" exact-active-class="font-bold bg-[#eff1ff] text-blue-500" class="hover:bg-[#eff1ff] hover:text-blue-500 duration-300 p-2 rounded-md"
           >Upcoming</router-link
         >
-        <router-link to="/completed" exact-active-class="font-bold bg-[#eff1ff] text-[#607afb]" class="hover:bg-[#eff1ff] hover:text-[#607afb] duration-300 p-2 rounded-md"
+        <router-link to="/completed" exact-active-class="font-bold bg-[#eff1ff] text-blue-500" class="hover:bg-[#eff1ff] hover:text-blue-500 duration-300 p-2 rounded-md"
           >Completed</router-link
         >
       </nav>
@@ -56,16 +56,16 @@ onBeforeUnmount(() => {
           </button>
           <h2 class="text-xl font-bold mb-6">Task manager</h2>
           <nav class="flex flex-col gap-4">
-             <router-link to="/" exact-active-class="font-bold bg-[#eff1ff] text-[#607afb]" class="hover:bg-[#eff1ff] hover:text-[#607afb] duration-300 p-2 rounded-md"
+             <router-link to="/" exact-active-class="font-bold bg-[#eff1ff] text-blue-500" class="hover:bg-[#eff1ff] hover:text-blue-500 duration-300 p-2 rounded-md"
           >All</router-link
         >
-        <router-link to="/today" exact-active-class="font-bold bg-[#eff1ff] text-[#607afb]" class="hover:bg-[#eff1ff] hover:text-[#607afb] duration-300 p-2 rounded-md"
+        <router-link to="/today" exact-active-class="font-bold bg-[#eff1ff] text-blue-500" class="hover:bg-[#eff1ff] hover:text-blue-500 duration-300 p-2 rounded-md"
           >Today</router-link
         >
-        <router-link to="/upcoming" exact-active-class="font-bold bg-[#eff1ff] text-[#607afb]" class="hover:bg-[#eff1ff] hover:text-[#607afb] duration-300 p-2 rounded-md"
+        <router-link to="/upcoming" exact-active-class="font-bold bg-[#eff1ff] text-blue-500" class="hover:bg-[#eff1ff] hover:text-blue-500 duration-300 p-2 rounded-md"
           >Upcoming</router-link
         >
-        <router-link to="/completed" exact-active-class="font-bold bg-[#eff1ff] text-[#607afb]" class="hover:bg-[#eff1ff] hover:text-[#607afb] duration-300 p-2 rounded-md"
+        <router-link to="/completed" exact-active-class="font-bold bg-[#eff1ff] text-blue-500" class="hover:bg-[#eff1ff] hover:text-blue-500 duration-300 p-2 rounded-md"
           >Completed</router-link
         >
           </nav>

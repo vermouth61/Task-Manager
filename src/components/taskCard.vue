@@ -1,6 +1,7 @@
 <script setup>
-import Badge from './ui/badge.vue';
-
+import { ref } from "vue";
+import Badge from "./ui/badge.vue";
+const loading = ref(true);
 defineProps({
   image_url: {
     type: String,
@@ -41,9 +42,38 @@ defineProps({
 </script>
 
 <template>
-  <div class="p-4 flex-col rounded-md group cursor-pointer bg-white min-w-[300px]">
-    <div class="h-fit overflow-hidden">
-      <img :src="image_url" class="object-cover group-hover:scale-105 duration-500 rounded-md w-full" alt="" />
+  <div
+    class="p-4 flex-col rounded-md group cursor-pointer bg-white min-w-[300px]"
+  >
+    <div class="overflow-hidden relative">
+      <div
+        v-if="loading"
+        role="status"
+        class="space-y-8 animate-pulse md:space-y-0 md:space-x-8 rtl:space-x-reverse md:flex md:items-center"
+      >
+        <div
+          class="flex items-center justify-center w-full h-70 bg-gray-100 rounded-sm sm:w-96 dark:bg-gray-400"
+        >
+          <svg
+            class="w-10 h-10 text-gray-200 dark:text-gray-500"
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            fill="currentColor"
+            viewBox="0 0 20 18"
+          >
+            <path
+              d="M18 0H2a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2Zm-5.5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Zm4.376 10.481A1 1 0 0 1 16 15H4a1 1 0 0 1-.895-1.447l3.5-7A1 1 0 0 1 7.468 6a.965.965 0 0 1 .9.5l2.775 4.757 1.546-1.887a1 1 0 0 1 1.618.1l2.541 4a1 1 0 0 1 .028 1.011Z"
+            />
+          </svg>
+        </div>
+      </div>
+      <img
+        @load="loading = false"
+        :src="image_url"
+        loading="lazy"
+        class="object-cover group-hover:scale-105 duration-500 rounded-md w-full"
+        alt=""
+      />
     </div>
     <h1 class="text-xl mt-2 text-gray-800 font-bold">{{ title }}</h1>
     <div class="flex gap-2 mt-2">
@@ -51,7 +81,7 @@ defineProps({
       <Badge :title="priority" />
       <Badge :title="status" />
     </div>
-    <p class="text-gray-500 mt-2">
+    <p class="text-gray-500 mt-4">
       {{ description }}
     </p>
   </div>

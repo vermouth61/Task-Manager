@@ -177,7 +177,7 @@ onBeforeUnmount(() => {
     </transition>
 
     <div class="flex-1 md:ml-64">
-      <div class="md:hidden bg-gray-900 w-full fixed top-0">
+      <div class="md:hidden bg-gray-900 w-full fixed z-40 top-0">
         <button
           class="md:hidden mb-4 m-4 p-2 hover:bg-gray-700 cursor-pointer text-white rounded-md"
           @click="toggleSidebar"

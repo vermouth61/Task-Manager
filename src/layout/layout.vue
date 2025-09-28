@@ -1,10 +1,48 @@
 <script setup>
 import Sidebar from "../components/sidebar.vue";
-import { useRoute } from "vue-router";
-import { computed } from "vue";
+import { useRoute, useRouter } from "vue-router";
+import { computed, onBeforeUnmount, onMounted } from "vue";
 
 const route = useRoute();
+const router = useRouter();
 
+
+const handleKeydown=(e)=> {
+
+  if (e.key === "ArrowRight") {
+    next();
+  } else if (e.key === "ArrowLeft") {
+    prev();
+  }
+
+  if (e.key === "1") router.push({ name: "All" });
+  if (e.key === "2") router.push({ name: "Today" });
+  if (e.key === "3") router.push({ name: "Upcoming" });
+  if (e.key === "4") router.push({ name: "Completed" });
+}
+
+const next=()=> {
+  const pages = ["All", "Today", "Upcoming", "Completed"];
+  let idx = pages.indexOf(route.name);
+  if (idx < pages.length - 1) {
+    router.push({ name: pages[idx + 1] });
+  }
+}
+
+const prev=()=> {
+  const pages = ["All", "Today", "Upcoming", "Completed"];
+  let idx = pages.indexOf(route.name);
+  if (idx > 0) {
+    router.push({ name: pages[idx - 1] });
+  }
+}
+
+onMounted(() => {
+  window.addEventListener("keydown", handleKeydown);
+});
+onBeforeUnmount(() => {
+  window.removeEventListener("keydown", handleKeydown);
+});
 const transitionName = computed(() => route.meta.transition || "fade-slide");
 </script>
 

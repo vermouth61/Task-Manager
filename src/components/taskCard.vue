@@ -81,7 +81,7 @@ const coloredIcon = computed(() => icon.split('?')[0]+`?color=${encodeURICompone
       />
     </div>
     <h1 class="text-xl mt-2 text-gray-800 font-bold">{{ title }}</h1>
-    <div class="flex gap-2 mt-2">
+    <div class="flex flex-wrap gap-2 mt-2">
       
       <Badge :icon="coloredIcon" :title="category" :color="color" />
       <Badge :title="status" />

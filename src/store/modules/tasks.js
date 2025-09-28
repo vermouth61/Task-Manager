@@ -24,12 +24,6 @@ export default {
     setSingleTask(state, task) {
       state.singleTask = task;
     },
-    setFilteredListByCategory(state, tasks) {
-      state.filteredListByCategory = tasks;
-    },
-    setTodayTasks(state, tasks) {
-      state.todayTasks = tasks;
-    },
     updateTask(state, updatedTask) {
       const index = state.list.findIndex((task) => task.id === updatedTask.id);
       if (index !== -1) {
@@ -47,72 +41,18 @@ export default {
     },
   },
   actions: {
-    async fetchTasks({ commit }, skip) {
+    async fetchTasks({ commit }, { skip, search,today,completed,categoryId,upcoming }) {
       commit("setLoading", true);
       commit("setError", null);
       try {
+        const querySearch =search && search.trim()? `&title=ilike.*${search}*` : "";
+        const queryCompleted =completed ? `&completed=eq.true` : "";
+        const queryToday =today ? `&due_date=eq.${today}` : ""; 
+        const queryUpcoming =upcoming ? `&due_date=gt.${upcoming}` : ""; 
+        const queryCategory =categoryId && categoryId!=="All" ? `&category_id=eq.${categoryId}` : "";
+        const query = querySearch+queryCompleted+queryToday+queryUpcoming+queryCategory;
         const { data } = await axios.get(
-          `${apiUrl}?limit=20&offset=${skip}&order=created_at.desc`,
-          { headers: apiHeaders }
-        );
-        commit("setTasks", data);
-      } catch (error) {
-        commit("setError", error.message);
-      } finally {
-        commit("setLoading", false);
-      }
-    },
-    async fetchTodayTasks({ commit }, { skip , dueDate}) {
-      commit("setLoading", true);
-      commit("setError", null);
-      try {
-        const { data } = await axios.get(
-          `${apiUrl}?limit=20&offset=${skip}&order=created_at.desc&due_date=eq.${dueDate}`,
-          { headers: apiHeaders }
-        );
-        commit("setTasks", data);
-      } catch (error) {
-        commit("setError", error.message);
-      } finally {
-        commit("setLoading", false);
-      }
-    },
-    async fetchUpcomingTasks({ commit }, { skip , dueDate}) {
-      commit("setLoading", true);
-      commit("setError", null);
-      try {
-        const { data } = await axios.get(
-          `${apiUrl}?limit=20&offset=${skip}&order=created_at.desc&due_date=gt.${dueDate}`,
-          { headers: apiHeaders }
-        );
-        commit("setTasks", data);
-      } catch (error) {
-        commit("setError", error.message);
-      } finally {
-        commit("setLoading", false);
-      }
-    },
-    async fetchFilteredTodayTasks({ commit }, { skip , dueDate, categoryId }) {
-      commit("setLoading", true);
-      commit("setError", null);
-      try {
-        const { data } = await axios.get(
-          `${apiUrl}?category_id=eq.${categoryId}&limit=20&offset=${skip}&order=created_at.desc&due_date=eq.${dueDate}`,
-          { headers: apiHeaders }
-        );
-        commit("setTasks", data);
-      } catch (error) {
-        commit("setError", error.message);
-      } finally {
-        commit("setLoading", false);
-      }
-    },
-    async fetchFilteredUpcomingTasks({ commit }, { skip , dueDate, categoryId }) {
-      commit("setLoading", true);
-      commit("setError", null);
-      try {
-        const { data } = await axios.get(
-          `${apiUrl}?category_id=eq.${categoryId}&limit=20&offset=${skip}&order=created_at.desc&due_date=gt.${dueDate}`,
+          `${apiUrl}?limit=20&offset=${skip}&order=created_at.desc${query}`,
           { headers: apiHeaders }
         );
         commit("setTasks", data);
@@ -130,21 +70,6 @@ export default {
           headers: apiHeaders,
         });
         commit("setSingleTask", data[0]);
-      } catch (error) {
-        commit("setError", error.message);
-      } finally {
-        commit("setLoading", false);
-      }
-    },
-    async fetchFilteredTasks({ commit }, { categoryId, skip }) {
-      commit("setLoading", true);
-      commit("setError", null);
-      try {
-        const { data } = await axios.get(
-          `${apiUrl}?category_id=eq.${categoryId}&limit=20&offset=${skip}&order=created_at.desc`,
-          { headers: apiHeaders }
-        );
-        commit("setTasks", data);
       } catch (error) {
         commit("setError", error.message);
       } finally {

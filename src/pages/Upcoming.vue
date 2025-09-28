@@ -9,35 +9,33 @@ import Select from "../components/ui/select.vue";
 
 const skip = ref(0);
 const selectedCategory = ref("All");
+const today = new Date().toISOString().split("T")[0];
 
 onMounted(() => {
-  const today = new Date().toISOString().split("T")[0];
-  store.dispatch("tasks/fetchUpcomingTasks", { dueDate: today, skip: skip.value });
+  store.dispatch("tasks/fetchTasks", {
+    upcoming: today,
+    skip: skip.value,
+    categoryId: selectedCategory.value,
+  });
 });
 
 watch(selectedCategory, (newValue) => {
   skip.value = 0;
-  if (newValue === "All") {
-    store.dispatch("tasks/fetchUpcomingTasks", { dueDate: new Date().toISOString().split("T")[0], skip: skip.value });
-  } else {
-    store.dispatch("tasks/fetchFilteredUpcomingTasks", {
-      categoryId: newValue,
-      dueDate: new Date().toISOString().split("T")[0],
-      skip: skip.value,
-    });
-  }
+
+  store.dispatch("tasks/fetchTasks", {
+    upcoming: today,
+    skip: skip.value,
+    categoryId: selectedCategory.value,
+  });
 });
 
 watch(skip, (newValue) => {
-  if (selectedCategory.value === "All") {
-    store.dispatch("tasks/fetchUpcomingTasks", { dueDate: new Date().toISOString().split("T")[0], skip: skip.value });
-  } else {
-    store.dispatch("tasks/fetchFilteredUpcomingTasks", {
-      categoryId: selectedCategory.value,
-      dueDate: new Date().toISOString().split("T")[0],
-      skip: newValue,
-    });
-  }
+
+  store.dispatch("tasks/fetchTasks", {
+    upcoming: today,
+    skip: skip.value,
+    categoryId: selectedCategory.value,
+  });
 });
 
 const tasks = computed(() => store.state.tasks.list);

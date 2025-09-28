@@ -11,30 +11,18 @@ const skip = ref(0);
 const selectedCategory = ref("All");
 
 onMounted(() => {
-  store.dispatch("tasks/fetchTasks", skip.value);
+  store.dispatch("tasks/fetchTasks", {skip:skip.value});
 });
 
 watch(selectedCategory, (newValue) => {
   skip.value = 0;
-  if (newValue === "All") {
-    store.dispatch("tasks/fetchTasks", skip.value);
-  } else {
-    store.dispatch("tasks/fetchFilteredTasks", {
-      categoryId: newValue,
-      skip: skip.value,
-    });
-  }
+  
+  store.dispatch("tasks/fetchTasks", {skip:skip.value,categoryId:newValue});
+  
 });
 
 watch(skip, (newValue) => {
-  if (selectedCategory.value === "All") {
-    store.dispatch("tasks/fetchTasks", newValue);
-  } else {
-    store.dispatch("tasks/fetchFilteredTasks", {
-      categoryId: selectedCategory.value,
-      skip: newValue,
-    });
-  }
+ store.dispatch("tasks/fetchTasks", {skip:newValue,categoryId:selectedCategory.value});
 });
 
 const tasks = computed(() =>store.state.tasks.list

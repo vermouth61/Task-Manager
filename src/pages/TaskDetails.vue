@@ -6,6 +6,7 @@ import store from "../store";
 import Badge from "../components/ui/badge.vue";
 import Button from "../components/ui/button.vue";
 import placeholder from "../assets/placeholder.png";
+import TaskSkeleton from "../components/taskSkeleton.vue";
 const apiUrl = `https://${
   import.meta.env.VITE_SUPABASE_ID
 }.supabase.co/rest/v1`;
@@ -59,19 +60,7 @@ function handleImageLoad() {
   <div class="bg-gray-100 h-screen p-8">
     <div class="container mx-auto h-full flex flex-col justify-center">
 
-      <div
-        v-if="loading"
-        class="mx-auto p-8 rounded-md shadow-md w-[500px] animate-pulse"
-      >
-        <div class="h-8 bg-gray-400 rounded w-2/3 mb-6"></div>
-        <div class="h-64 bg-gray-400 rounded mb-6"></div>
-        <div class="h-4 bg-gray-400 rounded w-1/2 mb-2"></div>
-        <div class="h-4 bg-gray-400 rounded w-1/3 mb-6"></div>
-        <div class="flex gap-4">
-          <div class="h-10 w-24 bg-gray-400 rounded"></div>
-          <div class="h-10 w-24 bg-gray-400 rounded"></div>
-        </div>
-      </div>
+      <TaskSkeleton v-if="loading" />
       <div v-else class="mx-auto p-8 rounded-md shadow-md">
          <Button type="outline" class="mb-4 w-fit" @click="$router.back()"
             >Back</Button

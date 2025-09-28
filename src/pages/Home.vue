@@ -30,7 +30,6 @@ watch(skip, (newValue) => {
   if (selectedCategory.value === "All") {
     store.dispatch("tasks/fetchTasks", newValue);
   } else {
-    console.log(newValue);
     store.dispatch("tasks/fetchFilteredTasks", {
       categoryId: selectedCategory.value,
       skip: newValue,
@@ -38,10 +37,7 @@ watch(skip, (newValue) => {
   }
 });
 
-const tasks = computed(() =>
-  selectedCategory.value === "All"
-    ? store.state.tasks.list
-    : store.state.tasks.filteredListByCategory
+const tasks = computed(() =>store.state.tasks.list
 );
 
 const categories = computed(() => store.state.categories.list);
@@ -63,7 +59,7 @@ const handlePrevious = () => {
 </script>
 
 <template>
-  <div class="bg-gray-100 p-8">
+  <div class="bg-gray-100 h-screen p-8">
     <div class="@container mx-auto overflow-x-hidden">
       <h1 class="text-3xl font-bold">All tasks</h1>
       <Select

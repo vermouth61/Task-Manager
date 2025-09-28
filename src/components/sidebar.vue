@@ -61,7 +61,6 @@ const addTask = () => {
         selectedPriority.value === "All" ? "low" : selectedPriority.value,
       due_date: dueDate.value ? dueDate.value : null,
     };
-
     store.dispatch("tasks/createTask", JSON.stringify(newTask)).then(() => {
       title.value = "";
       selectedCategory.value = "All";
@@ -129,7 +128,7 @@ onBeforeUnmount(() => {
         </nav>
       </div>
       <div>
-        <Button @clickButton="openAddModal" extra-class="w-full"
+        <Button v-if="$route.name==='All' || $route.name==='TaskDetails'" @clickButton="openAddModal" extra-class="w-full"
           >New Task</Button
         >
       </div>

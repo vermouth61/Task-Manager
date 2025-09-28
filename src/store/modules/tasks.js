@@ -14,7 +14,6 @@ export default {
   state: () => ({
     list: [],
     singleTask: null,
-    filteredListByCategory: [],
     loading: false,
     error: null,
   }),
@@ -27,6 +26,9 @@ export default {
     },
     setFilteredListByCategory(state, tasks) {
       state.filteredListByCategory = tasks;
+    },
+    setTodayTasks(state, tasks) {
+      state.todayTasks = tasks;
     },
     updateTask(state, updatedTask) {
       const index = state.list.findIndex((task) => task.id === updatedTask.id);
@@ -60,6 +62,36 @@ export default {
         commit("setLoading", false);
       }
     },
+    async fetchTodayTasks({ commit }, { skip , dueDate}) {
+      commit("setLoading", true);
+      commit("setError", null);
+      try {
+        const { data } = await axios.get(
+          `${apiUrl}?limit=20&offset=${skip}&order=created_at.desc&due_date=eq.${dueDate}`,
+          { headers: apiHeaders }
+        );
+        commit("setTasks", data);
+      } catch (error) {
+        commit("setError", error.message);
+      } finally {
+        commit("setLoading", false);
+      }
+    },
+    async fetchFilteredTodayTasks({ commit }, { skip , dueDate, categoryId }) {
+      commit("setLoading", true);
+      commit("setError", null);
+      try {
+        const { data } = await axios.get(
+          `${apiUrl}?category_id=eq.${categoryId}&limit=20&offset=${skip}&order=created_at.desc&due_date=eq.${dueDate}`,
+          { headers: apiHeaders }
+        );
+        commit("setTasks", data);
+      } catch (error) {
+        commit("setError", error.message);
+      } finally {
+        commit("setLoading", false);
+      }
+    },
     async getTask({ commit }, id) {
       commit("setLoading", true);
       commit("setError", null);
@@ -82,7 +114,7 @@ export default {
           `${apiUrl}?category_id=eq.${categoryId}&limit=20&offset=${skip}&order=created_at.desc`,
           { headers: apiHeaders }
         );
-        commit("setFilteredListByCategory", data);
+        commit("setTasks", data);
       } catch (error) {
         commit("setError", error.message);
       } finally {

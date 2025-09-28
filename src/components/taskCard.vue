@@ -9,8 +9,8 @@ defineProps({
     default: "",
   },
   id: {
-    type: String,
-    default: "",
+    type: Number,
+    default: null,
   },
   title: {
     type: String,

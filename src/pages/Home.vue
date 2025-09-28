@@ -12,7 +12,6 @@ const selectedCategory = ref("All");
 
 onMounted(() => {
   store.dispatch("tasks/fetchTasks", skip.value);
-  store.dispatch("categories/fetchCategories");
 });
 
 watch(selectedCategory, (newValue) => {

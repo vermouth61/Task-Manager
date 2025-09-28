@@ -13,6 +13,7 @@ export default {
   namespaced: true,
   state: () => ({
     list: [],
+    singleTask: null,
     filteredListByCategory: [],
     loading: false,
     error: null,
@@ -20,6 +21,9 @@ export default {
   mutations: {
     setTasks(state, tasks) {
       state.list = tasks;
+    },
+    setSingleTask(state, task) {
+      state.singleTask = task;
     },
     setFilteredListByCategory(state, tasks) {
       state.filteredListByCategory = tasks;
@@ -41,11 +45,14 @@ export default {
     },
   },
   actions: {
-    async fetchTasks({ commit },skip) {
+    async fetchTasks({ commit }, skip) {
       commit("setLoading", true);
       commit("setError", null);
       try {
-        const { data } = await axios.get(`${apiUrl}?limit=20&offset=${skip}&order=created_at.desc`, { headers: apiHeaders });
+        const { data } = await axios.get(
+          `${apiUrl}?limit=20&offset=${skip}&order=created_at.desc`,
+          { headers: apiHeaders }
+        );
         commit("setTasks", data);
       } catch (error) {
         commit("setError", error.message);
@@ -53,20 +60,35 @@ export default {
         commit("setLoading", false);
       }
     },
-    async fetchFilteredTasks({ commit }, { categoryId, skip }) {
-  
-        commit("setLoading", true);
-        commit("setError", null);
-        try {
-          const { data } = await axios.get(`${apiUrl}?category_id=eq.${categoryId}&limit=20&offset=${skip}&order=created_at.desc`, { headers: apiHeaders });
-          commit("setFilteredListByCategory", data);
-        } catch (error) {
-          commit("setError", error.message);
-        } finally {
-          commit("setLoading", false);
-        }
+    async getTask({ commit }, id) {
+      commit("setLoading", true);
+      commit("setError", null);
+      try {
+        const { data } = await axios.get(`${apiUrl}?id=eq.${id}`, {
+          headers: apiHeaders,
+        });
+        commit("setSingleTask", data[0]);
+      } catch (error) {
+        commit("setError", error.message);
+      } finally {
+        commit("setLoading", false);
       }
-    ,
+    },
+    async fetchFilteredTasks({ commit }, { categoryId, skip }) {
+      commit("setLoading", true);
+      commit("setError", null);
+      try {
+        const { data } = await axios.get(
+          `${apiUrl}?category_id=eq.${categoryId}&limit=20&offset=${skip}&order=created_at.desc`,
+          { headers: apiHeaders }
+        );
+        commit("setFilteredListByCategory", data);
+      } catch (error) {
+        commit("setError", error.message);
+      } finally {
+        commit("setLoading", false);
+      }
+    },
     async createTask({ commit }, task) {
       commit("setLoading", true);
       commit("setError", null);
@@ -88,17 +110,13 @@ export default {
       commit("setLoading", true);
       commit("setError", null);
       try {
-        const { data } = await axios.patch(
-          `${apiUrl}?id=eq.${task.id}`,
-          task,
-          {
-            headers: {
-              ...apiHeaders,
-              "Content-Type": "application/json",
-              Prefer: "return=representation",
-            },
-          }
-        );
+        const { data } = await axios.patch(`${apiUrl}?id=eq.${task.id}`, task, {
+          headers: {
+            ...apiHeaders,
+            "Content-Type": "application/json",
+            Prefer: "return=representation",
+          },
+        });
         commit("updateTask", data);
       } catch (error) {
         commit("setError", error.message);
@@ -121,10 +139,10 @@ export default {
       }
     },
     async toggleCompletion({ dispatch }, task) {
-     await dispatch("updateTask", {
+      await dispatch("updateTask", {
         ...task,
         completed: !task.completed,
       });
-    }
+    },
   },
 };

@@ -83,6 +83,8 @@ const addTask = () => {
   }
 };
 onMounted(() => {
+    store.dispatch("categories/fetchCategories");
+
   window.addEventListener("resize", handleResize);
   handleResize();
 });

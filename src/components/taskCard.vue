@@ -1,9 +1,9 @@
 <script setup>
-import { ref } from "vue";
+import { computed, ref } from "vue";
 import Badge from "./ui/badge.vue";
 import placeholder from "../assets/placeholder.png";
 const loading = ref(true);
-defineProps({
+const {icon,color} = defineProps({
   image_url: {
     type: String,
     default: "",
@@ -36,7 +36,12 @@ defineProps({
     type: String,
     default: "",
   },
+  icon: {
+    type: String,
+    default: "",
+  },
 });
+const coloredIcon = computed(() => icon.split('?')[0]+`?color=${encodeURIComponent(color)}`);
 </script>
 
 <template>
@@ -77,7 +82,8 @@ defineProps({
     </div>
     <h1 class="text-xl mt-2 text-gray-800 font-bold">{{ title }}</h1>
     <div class="flex gap-2 mt-2">
-      <Badge :title="category" :color="color" />
+      
+      <Badge :icon="coloredIcon" :title="category" :color="color" />
       <Badge :title="status" />
       <Badge :title="priority" />
     </div>

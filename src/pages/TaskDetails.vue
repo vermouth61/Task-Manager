@@ -39,6 +39,8 @@ const task = computed(() => store.state.tasks.singleTask);
 const category = computed(() =>
   store.state.categories.list.find((cat) => cat.id === task.value.category_id)
 );
+const coloredIcon = computed(() => category.value.icon_url.split('?')[0]+`?color=${encodeURIComponent(category.value.color)}`);
+
 
 function handleImageLoad() {
   imageLoading.value = false;
@@ -58,10 +60,10 @@ const closeModal = () => {
 const editTask = () => {
   if (!tempEditTask.value.title.trim()) {
     titleError.value = "please enter a title";
-  } else if (tempEditTask.value.title.length <= 3) {
-    titleError.value = "Title must be more than 3 characters";
-  } else if (tempEditTask.value.title.length >= 100) {
-    titleError.value = "Title must be less than 100 characters";
+  } else if (tempEditTask.value.title.length <= 2) {
+    titleError.value = "Title must be more than 2 characters";
+  } else if (tempEditTask.value.title.length >= 255) {
+    titleError.value = "Title must be less than 255 characters";
   }
   if (tempEditTask.value.category_id === "All") {
     selectedCategoryError.value = "please select a category";
@@ -165,6 +167,7 @@ const deleteTask = () => {
               <h1 class="text-xl font-bold text-gray-800 mb-1">Category</h1>
               <Badge
                 class="text-gray-700"
+                :icon="coloredIcon"
                 :title="category.name"
                 :color="category.color"
               />

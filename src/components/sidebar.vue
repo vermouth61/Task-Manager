@@ -44,10 +44,10 @@ const openAddModal = () => {
 const addTask = () => {
   if (!title.value.trim()) {
     titleError.value = "please enter a title";
-  } else if (title.value.length <= 3) {
-    titleError.value = "Title must be more than 3 characters";
-  } else if (title.value.length >= 100) {
-    titleError.value = "Title must be less than 100 characters";
+  } else if (title.value.length <= 2) {
+    titleError.value = "Title must be more than 2 characters";
+  } else if (title.value.length >= 255) {
+    titleError.value = "Title must be less than 255 characters";
   }
   if (selectedCategory.value === "All") {
     selectedCategoryError.value = "please select a category";

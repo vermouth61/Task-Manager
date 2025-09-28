@@ -90,6 +90,9 @@ const handlePrevious = () => {
           :category="
             categories.find((cat) => cat.id === task?.category_id)?.name
           "
+          :icon="
+            categories.find((cat) => cat.id === task?.category_id)?.icon_url
+          "
           :color="categories.find((cat) => cat.id === task?.category_id)?.color"
           :priority="task.priority"
           :status="task.completed ? 'completed' : 'pending'"

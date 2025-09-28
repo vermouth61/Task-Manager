@@ -9,7 +9,11 @@ defineProps({
     type: String,
     default: "",
   
-  }
+  },
+  icon: {
+    type: String,
+    default: "",
+  },
 });
 </script>
 
@@ -30,6 +34,7 @@ defineProps({
       color: color || undefined,
     }"
   >
+    <img v-if="icon" :src="icon" class="inline mr-1 mb-1" />
     {{ title }}
   </div>
 </template>

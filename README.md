@@ -190,8 +190,8 @@ The application is fully responsive with:
 ## Screenshots
 
 ### Home Page
-![Home Screenshot](/Home.png)
+![Home Screenshot](public/Home.png)
 
 ### Task Details Page
-![Task Details Screenshot](/TaskDetails.png)
+![Task Details Screenshot](public/TaskDetails.png)
 

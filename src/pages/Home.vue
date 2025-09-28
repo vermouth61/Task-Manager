@@ -95,7 +95,7 @@ const handlePrevious = () => {
           :description="task.description"
         />
       </div>
-      <div v-if="!loading && !error && tasks.length > 0" class="flex justify-center gap-4 mt-8">
+      <div v-if="!loading && !error && tasks.length > 0" class="flex justify-center gap-4 mt-8 mb-12">
           <Button
           @clickButton="handlePrevious"
           :disabled="skip === 0"

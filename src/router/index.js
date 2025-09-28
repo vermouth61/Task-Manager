@@ -4,6 +4,7 @@ import TaskDetails from "../pages/TaskDetails.vue";
 import Home from "../pages/Home.vue";
 import Layout from "../layout/layout.vue";
 import Today from "../pages/Today.vue";
+import Upcoming from "../pages/Upcoming.vue";
 
 const routes = [
   {
@@ -12,7 +13,8 @@ const routes = [
     children: [
       { path: "/", component: Home, name: "All" },
       { path: "/tasks/:id", component: TaskDetails , name: "TaskDetails" },
-      { path: "/today", component: Today, name: "Today" }
+      { path: "/today", component: Today, name: "Today" },
+      { path: "/upcoming", component: Upcoming, name: "Upcoming" }
     ],
   },
 ];

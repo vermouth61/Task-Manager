@@ -101,7 +101,7 @@ const handlePrevious = () => {
       </div>
       <div
         v-if="!loading && !error && tasks.length > 0"
-        class="flex justify-center gap-4 mt-8"
+        class="flex justify-center gap-4 mt-8 mb-12"
       >
         <Button
           @clickButton="handlePrevious"

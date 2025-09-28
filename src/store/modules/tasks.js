@@ -77,12 +77,42 @@ export default {
         commit("setLoading", false);
       }
     },
+    async fetchUpcomingTasks({ commit }, { skip , dueDate}) {
+      commit("setLoading", true);
+      commit("setError", null);
+      try {
+        const { data } = await axios.get(
+          `${apiUrl}?limit=20&offset=${skip}&order=created_at.desc&due_date=gt.${dueDate}`,
+          { headers: apiHeaders }
+        );
+        commit("setTasks", data);
+      } catch (error) {
+        commit("setError", error.message);
+      } finally {
+        commit("setLoading", false);
+      }
+    },
     async fetchFilteredTodayTasks({ commit }, { skip , dueDate, categoryId }) {
       commit("setLoading", true);
       commit("setError", null);
       try {
         const { data } = await axios.get(
           `${apiUrl}?category_id=eq.${categoryId}&limit=20&offset=${skip}&order=created_at.desc&due_date=eq.${dueDate}`,
+          { headers: apiHeaders }
+        );
+        commit("setTasks", data);
+      } catch (error) {
+        commit("setError", error.message);
+      } finally {
+        commit("setLoading", false);
+      }
+    },
+    async fetchFilteredUpcomingTasks({ commit }, { skip , dueDate, categoryId }) {
+      commit("setLoading", true);
+      commit("setError", null);
+      try {
+        const { data } = await axios.get(
+          `${apiUrl}?category_id=eq.${categoryId}&limit=20&offset=${skip}&order=created_at.desc&due_date=gt.${dueDate}`,
           { headers: apiHeaders }
         );
         commit("setTasks", data);

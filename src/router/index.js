@@ -10,7 +10,7 @@ const routes = [
     component: Layout,
     children: [
       { path: "/", component: Home },
-      { path: "/:id", component: TaskDetails },
+      { path: "/tasks/:id", component: TaskDetails },
     ],
   },
 ];

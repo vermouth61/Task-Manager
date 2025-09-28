@@ -53,7 +53,7 @@ export default {
         commit("setLoading", false);
       }
     },
-    async fetchFilteredTasks({ commit,state }, { categoryId, skip }) {
+    async fetchFilteredTasks({ commit }, { categoryId, skip }) {
   
         commit("setLoading", true);
         commit("setError", null);

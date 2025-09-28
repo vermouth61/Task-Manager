@@ -87,6 +87,7 @@ const handlePrevious = () => {
           :key="task.id"
           :image_url="task.image_url"
           :title="task.title"
+          :id="task.id"
           :category="
             categories.find((cat) => cat.id === task?.category_id)?.name
           "

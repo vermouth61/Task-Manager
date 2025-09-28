@@ -1,42 +1,40 @@
 <script setup>
 import { ref } from "vue";
 import Badge from "./ui/badge.vue";
+import placeholder from "../assets/placeholder.png";
 const loading = ref(true);
 defineProps({
   image_url: {
     type: String,
     default: "",
-    
+  },
+  id: {
+    type: String,
+    default: "",
   },
   title: {
     type: String,
     default: "",
-    
   },
   category: {
     type: String,
     default: "",
-   
   },
   color: {
     type: String,
     default: "",
-   
   },
   priority: {
     type: String,
     default: "",
-    
   },
   status: {
     type: String,
     default: "",
-   
   },
   description: {
     type: String,
     default: "",
-
   },
 });
 </script>
@@ -44,6 +42,7 @@ defineProps({
 <template>
   <div
     class="p-4 flex-col rounded-md group cursor-pointer bg-white min-w-[300px]"
+    @click="$router.push(`/tasks/${id}`)"
   >
     <div class="overflow-hidden relative">
       <div
@@ -68,8 +67,9 @@ defineProps({
         </div>
       </div>
       <img
+        :src="image_url || placeholder"
         @load="loading = false"
-        :src="image_url"
+        @error="$event.target.src = placeholder"
         loading="lazy"
         class="object-cover group-hover:scale-105 duration-500 rounded-md w-full"
         alt="Task Image"

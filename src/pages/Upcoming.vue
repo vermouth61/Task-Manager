@@ -6,11 +6,12 @@ import CardSkeleton from "../components/cardSkeleton.vue";
 import Error from "../components/error.vue";
 import Button from "../components/ui/button.vue";
 import Select from "../components/ui/select.vue";
+import MyInput from "../components/ui/myInput.vue";
 
 const skip = ref(0);
 const selectedCategory = ref("All");
 const today = new Date().toISOString().split("T")[0];
-
+const search = ref("");
 onMounted(() => {
   store.dispatch("tasks/fetchTasks", {
     upcoming: today,
@@ -21,11 +22,11 @@ onMounted(() => {
 
 watch(selectedCategory, (newValue) => {
   skip.value = 0;
-
   store.dispatch("tasks/fetchTasks", {
     upcoming: today,
     skip: skip.value,
     categoryId: selectedCategory.value,
+    search: search.value,
   });
 });
 
@@ -35,6 +36,7 @@ watch(skip, (newValue) => {
     upcoming: today,
     skip: skip.value,
     categoryId: selectedCategory.value,
+    search: search.value,
   });
 });
 
@@ -47,7 +49,15 @@ const loading = computed(
 const error = computed(
   () => store.state.tasks.error || store.state.categories.error
 );
-
+const handleSearch = () => {
+  skip.value = 0;
+  store.dispatch("tasks/fetchTasks", {
+    upcoming: today,
+    skip: skip.value,
+    categoryId: selectedCategory.value,
+    search: search.value,
+  });
+}
 const handleNext = () => {
   skip.value += 20;
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -62,12 +72,19 @@ const handlePrevious = () => {
   <div class="bg-gray-100 h-screen p-8">
     <div class="@container mx-auto overflow-x-hidden">
       <h1 class="text-3xl font-bold">Upcoming tasks</h1>
-      <Select
-        :options="categories"
-        defaultSelected="All Categories"
-        v-model="selectedCategory"
-        extraClass="mt-4"
-      />
+       <div class="flex flex-wrap gap-4">
+        <Select
+          :options="categories"
+          defaultSelected="All Categories"
+          v-model="selectedCategory"
+          extraClass="mt-4"
+        />
+        <div>
+          <MyInput v-model="search" placeholder="Search" class="w-[200px]! mt-4 rounded-r-none" />
+          <Button @clickButton="handleSearch" extraClass="h-[42px] rounded-l-none rounded-r-md">Search</Button>
+        </div>
+
+      </div>
       <div
         v-if="loading"
         class="grid @min-[600px]:grid-cols-2 @min-[1000px]:grid-cols-3 @min-[1200px]:grid-cols-4 gap-4 mt-6"
